@@ -1,0 +1,123 @@
+! =========================================================
+! IEEE 33-BUS RADIAL DISTRIBUTION SYSTEM
+! Benchmark: Baran & Wu (1989)
+! Base Voltage: 12.66 kV
+! Total Load: 3.715 MW / 2.300 MVAR
+! =========================================================
+
+Clear
+
+! ---------------------------------------------------------
+! CIRCUIT & SLACK SOURCE
+! ---------------------------------------------------------
+New Circuit.IEEE33
+~ basekV=12.66 pu=1.0 phases=3 bus1=sourcebus
+~ Z1=[0.001 0.001] MVAsc3=3000 MVAsc1=2500
+
+! ---------------------------------------------------------
+! LINE DEFINITIONS (Exact Ohms from Baran & Wu Table)
+! ---------------------------------------------------------
+! Main Feeder (1-18)
+New Line.L1   Bus1=sourcebus  Bus2=bus2   Phases=3  R1=0.0922  X1=0.0470  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L2   Bus1=bus2       Bus2=bus3   Phases=3  R1=0.4930  X1=0.2511  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L3   Bus1=bus3       Bus2=bus4   Phases=3  R1=0.3660  X1=0.1864  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L4   Bus1=bus4       Bus2=bus5   Phases=3  R1=0.3811  X1=0.1941  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L5   Bus1=bus5       Bus2=bus6   Phases=3  R1=0.8190  X1=0.7070  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L6   Bus1=bus6       Bus2=bus7   Phases=3  R1=0.1872  X1=0.6188  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L7   Bus1=bus7       Bus2=bus8   Phases=3  R1=0.7114  X1=0.2351  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L8   Bus1=bus8       Bus2=bus9   Phases=3  R1=1.0300  X1=0.7400  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L9   Bus1=bus9       Bus2=bus10  Phases=3  R1=1.0440  X1=0.7400  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L10  Bus1=bus10      Bus2=bus11  Phases=3  R1=0.1966  X1=0.0650  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L11  Bus1=bus11      Bus2=bus12  Phases=3  R1=0.3744  X1=0.1238  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L12  Bus1=bus12      Bus2=bus13  Phases=3  R1=1.4680  X1=1.1550  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L13  Bus1=bus13      Bus2=bus14  Phases=3  R1=0.5416  X1=0.7129  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L14  Bus1=bus14      Bus2=bus15  Phases=3  R1=0.5910  X1=0.5260  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L15  Bus1=bus15      Bus2=bus16  Phases=3  R1=0.7463  X1=0.5450  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L16  Bus1=bus16      Bus2=bus17  Phases=3  R1=1.2890  X1=1.7210  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L17  Bus1=bus17      Bus2=bus18  Phases=3  R1=0.7320  X1=0.5740  Length=1  Units=none  NormAmps=300  EmergAmps=450
+
+! Lateral 1 (2-19)
+New Line.L18  Bus1=bus2       Bus2=bus19  Phases=3  R1=0.1640  X1=0.1565  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L19  Bus1=bus19      Bus2=bus20  Phases=3  R1=1.5042  X1=1.3554  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L20  Bus1=bus20      Bus2=bus21  Phases=3  R1=0.4095  X1=0.4784  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L21  Bus1=bus21      Bus2=bus22  Phases=3  R1=0.7089  X1=0.9373  Length=1  Units=none  NormAmps=300  EmergAmps=450
+
+! Lateral 2 (3-23)
+New Line.L22  Bus1=bus3       Bus2=bus23  Phases=3  R1=0.4512  X1=0.3083  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L23  Bus1=bus23      Bus2=bus24  Phases=3  R1=0.8980  X1=0.7091  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L24  Bus1=bus24      Bus2=bus25  Phases=3  R1=0.8960  X1=0.7011  Length=1  Units=none  NormAmps=300  EmergAmps=450
+
+! Lateral 3 (6-26)
+New Line.L25  Bus1=bus6       Bus2=bus26  Phases=3  R1=0.2030  X1=0.1034  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L26  Bus1=bus26      Bus2=bus27  Phases=3  R1=0.2842  X1=0.1447  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L27  Bus1=bus27      Bus2=bus28  Phases=3  R1=1.0590  X1=0.9337  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L28  Bus1=bus28      Bus2=bus29  Phases=3  R1=0.8042  X1=0.7006  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L29  Bus1=bus29      Bus2=bus30  Phases=3  R1=0.5075  X1=0.2585  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L30  Bus1=bus30      Bus2=bus31  Phases=3  R1=0.9744  X1=0.9630  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L31  Bus1=bus31      Bus2=bus32  Phases=3  R1=0.3105  X1=0.3619  Length=1  Units=none  NormAmps=300  EmergAmps=450
+New Line.L32  Bus1=bus32      Bus2=bus33  Phases=3  R1=0.3410  X1=0.5302  Length=1  Units=none  NormAmps=300  EmergAmps=450
+
+! ---------------------------------------------------------
+! TIE LINES (Normally Open - From Baran & Wu Table)
+! ---------------------------------------------------------
+! 33: 7-20 (DSS: 8-21)
+New Line.L33  Bus1=bus8       Bus2=bus21  Phases=3  R1=2.0000  X1=2.0000 Switch=y  Length=1  Units=none  NormAmps=300  EmergAmps=450
+Open Line.L33 term=1
+! 34: 8-14 (DSS: 9-15)
+New Line.L34  Bus1=bus9       Bus2=bus15  Phases=3  R1=2.0000  X1=2.0000 Switch=y  Length=1  Units=none  NormAmps=300  EmergAmps=450
+Open Line.L34 term=1
+! 35: 11-21 (DSS: 12-22)
+New Line.L35  Bus1=bus12      Bus2=bus22  Phases=3  R1=2.0000  X1=2.0000 Switch=y  Length=1  Units=none  NormAmps=300  EmergAmps=450
+Open Line.L35 term=1
+! 36: 17-32 (DSS: 18-33)
+New Line.L36  Bus1=bus18      Bus2=bus33  Phases=3  R1=0.5000  X1=0.5000 Switch=y  Length=1  Units=none  NormAmps=300  EmergAmps=450
+Open Line.L36 term=1
+! 37: 24-28 (DSS: 25-29)
+New Line.L37  Bus1=bus25      Bus2=bus29  Phases=3  R1=0.5000  X1=0.5000 Switch=y  Length=1  Units=none  NormAmps=300  EmergAmps=450
+Open Line.L37 term=1
+
+! ---------------------------------------------------------
+! LOADS (Total: 3715 kW, 2300 kVAR)
+! ---------------------------------------------------------
+New Load.Load1   Bus1=bus2   Phases=3 kV=12.66 kW=100  kvar=60   Model=1
+New Load.Load2   Bus1=bus3   Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load3   Bus1=bus4   Phases=3 kV=12.66 kW=120  kvar=80   Model=1
+New Load.Load4   Bus1=bus5   Phases=3 kV=12.66 kW=60   kvar=30   Model=1
+New Load.Load5   Bus1=bus6   Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load6   Bus1=bus7   Phases=3 kV=12.66 kW=200  kvar=100  Model=1
+New Load.Load7   Bus1=bus8   Phases=3 kV=12.66 kW=200  kvar=100  Model=1
+New Load.Load8   Bus1=bus9   Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load9   Bus1=bus10  Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load10  Bus1=bus11  Phases=3 kV=12.66 kW=45   kvar=30   Model=1
+New Load.Load11  Bus1=bus12  Phases=3 kV=12.66 kW=60   kvar=35   Model=1
+New Load.Load12  Bus1=bus13  Phases=3 kV=12.66 kW=60   kvar=35   Model=1
+New Load.Load13  Bus1=bus14  Phases=3 kV=12.66 kW=120  kvar=80   Model=1
+New Load.Load14  Bus1=bus15  Phases=3 kV=12.66 kW=60   kvar=10   Model=1
+New Load.Load15  Bus1=bus16  Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load16  Bus1=bus17  Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load17  Bus1=bus18  Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load18  Bus1=bus19  Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load19  Bus1=bus20  Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load20  Bus1=bus21  Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load21  Bus1=bus22  Phases=3 kV=12.66 kW=90   kvar=40   Model=1
+New Load.Load22  Bus1=bus23  Phases=3 kV=12.66 kW=90   kvar=50   Model=1
+New Load.Load23  Bus1=bus24  Phases=3 kV=12.66 kW=420  kvar=200  Model=1
+New Load.Load24  Bus1=bus25  Phases=3 kV=12.66 kW=420  kvar=200  Model=1
+New Load.Load25  Bus1=bus26  Phases=3 kV=12.66 kW=60   kvar=25   Model=1
+New Load.Load26  Bus1=bus27  Phases=3 kV=12.66 kW=60   kvar=25   Model=1
+New Load.Load27  Bus1=bus28  Phases=3 kV=12.66 kW=60   kvar=20   Model=1
+New Load.Load28  Bus1=bus29  Phases=3 kV=12.66 kW=120  kvar=70   Model=1
+! NOTE (Audit B11): kvar=600 at bus30 is CORRECT per Baran & Wu (1989) Table.
+! This is a heavily reactive industrial load (PF=0.316). Do not 'fix' it.
+New Load.Load29  Bus1=bus30  Phases=3 kV=12.66 kW=200  kvar=600  Model=1
+New Load.Load30  Bus1=bus31  Phases=3 kV=12.66 kW=150  kvar=70   Model=1
+New Load.Load31  Bus1=bus32  Phases=3 kV=12.66 kW=210  kvar=100  Model=1
+New Load.Load32  Bus1=bus33  Phases=3 kV=12.66 kW=60   kvar=40   Model=1
+
+! ---------------------------------------------------------
+! SOLUTION SETTINGS
+! ---------------------------------------------------------
+Set VoltageBases=[12.66]
+CalcVoltageBases
+Set mode=snapshot
+Solve
